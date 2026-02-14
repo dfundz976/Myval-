@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Funmilayo 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #200000, #8b0000, #d4af37);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: 'Playfair Display', serif;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 48px;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px gold; }
+            to { text-shadow: 0 0 40px gold; }
+        }
+
+        .buttons {
+            margin-top: 40px;
+            position: relative;
+            height: 250px;
+            width: 400px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 20px;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            position: absolute;
+            transition: 0.3s ease;
+        }
+
+        .yes {
+            background: gold;
+            color: black;
+            left: 60px;
+            box-shadow: 0 0 20px gold;
+        }
+
+        .yes:hover {
+            transform: scale(1.15);
+        }
+
+        .no {
+            background: black;
+            color: white;
+            right: 60px;
+        }
+
+        #response {
+            margin-top: 40px;
+            font-size: 28px;
+            font-weight: bold;
+            max-width: 650px;
+            line-height: 1.6;
+        }
+
+        .heart {
+            position: absolute;
+            color: pink;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% {transform: translateY(0);}
+            100% {transform: translateY(-800px); opacity: 0;}
+        }
+
+        footer {
+            position: absolute;
+            bottom: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Funmilayo 💕<br>Will You Be My Val? ✨</h1>
+
+    <div class="buttons">
+        <button class="yes" onclick="acceptVal()">Yes 💖</button>
+        <button class="no" id="noBtn">No 😏</button>
+    </div>
+
+    <div id="response"></div>
+
+    <footer>Forever Yours, Oluwadara ❤️</footer>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+
+        // NO button runs away
+        noBtn.addEventListener("mouseover", function() {
+            const x = Math.random() * 300;
+            const y = Math.random() * 200;
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        });
+
+        function acceptVal() {
+            document.getElementById("response").innerHTML =
+            "I am so happy you accepted to be my Val, Funmilayo ❤️<br><br>" +
+            "From the moment you came into my life, everything has felt more beautiful and meaningful ✨🥰<br><br>" +
+            "Ìfẹ́ rẹ ni ìmólẹ̀ ayé mi 💛";
+
+            launchFireworks();
+        }
+
+        function launchFireworks() {
+            for (let i = 0; i < 40; i++) {
+                const fire = document.createElement("div");
+                fire.innerHTML = "✨";
+                fire.style.position = "absolute";
+                fire.style.left = Math.random() * window.innerWidth + "px";
+                fire.style.top = Math.random() * window.innerHeight + "px";
+                fire.style.fontSize = "28px";
+                document.body.appendChild(fire);
+
+                setTimeout(() => fire.remove(), 2000);
+            }
+        }
+
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.bottom = "0px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+        }, 500);
+    </script>
+
+</body>
+</html>
